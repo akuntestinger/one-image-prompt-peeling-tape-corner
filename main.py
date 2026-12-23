@@ -14,11 +14,14 @@ LINE_1 = (
     "one yellowed tape corner peeling and curling away"
 )
 LINE_2 = "one peeling tape corner"
+BANNED = ("beautiful", "stunning", "realistic", "highly detailed", "8k", "masterpiece")
 
 
 def main() -> None:
     entry = LINE_1 + "\n" + LINE_2
     assert 1 <= len(entry) <= 140, f"entry must be 1-140 characters, got {len(entry)}"
+    assert entry.count("\n") == 1, "entry must be exactly two lines"
+    assert not any(word in entry.lower() for word in BANNED), "no generic quality words"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
